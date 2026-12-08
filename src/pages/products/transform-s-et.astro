@@ -239,7 +239,17 @@ const comparisonRows = [
           <span>PDF · Article numbers and ordering</span>
         </a>
       </div>
-    </section>
+
+<aside id="et-training-review" aria-labelledby="et-training-review-title" style="margin-top:1.5rem;padding:clamp(1rem,3vw,1.5rem);border:1px solid #d3dee1;border-radius:12px;background:#f6f9fa;color:#142b43">
+  <h3 id="et-training-review-title" style="margin-block:0 .5rem">ET technique guide and video</h3>
+  <p id="et-training-review-note" style="margin-block:0 1rem"><strong>Clinical review draft. Not for clinical use.</strong> The video shows an archived training-model demonstration. Follow the released instructions supplied with your files.</p>
+  <p style="margin-block:0 1rem"><a href={`${base}downloads/EndoTech-ET-Technique-Guide-Review.pdf`} download="EndoTech-ET-Technique-Guide-Review.pdf" style="color:#12565c;text-decoration:underline">Download the ET technique guide (review PDF)</a></p>
+  <video controls playsinline preload="metadata" width="1280" height="720" aria-label="EndoTech ET technique demonstration" aria-describedby="et-training-review-note" style="display:block;width:100%;max-width:760px;height:auto;aspect-ratio:16/9;background:#142b43">
+    <source src={`${base}downloads/EndoTech-ET-Technique-Guide-Video.mp4`} type="video/mp4" />
+    <a href={`${base}downloads/EndoTech-ET-Technique-Guide-Video.mp4`}>Download the ET technique video</a>
+  </video>
+</aside>
+</section>
 
     <section class="et-cta-section" aria-labelledby="et-cta-title">
       <div class="et-cta-copy">
