@@ -14,7 +14,6 @@ const workflowHref = `${base}technique/workflow/`;
 const downloadsHref = `${base}resources/downloads/`;
 const ptPartNumbersHref = `${base}downloads/EndoTech-NZ-Transform-S-PT-Part-Numbers.pdf`;
 const ptProtocol = protocolDownloads.systems.pt;
-const ptIfuHref = `${base}downloads/EndoTech-NZ-Transform-S-PT-IFU.pdf`;
 const ptProducts = nzCustomerSelectableCatalog.filter((item) => item.family === 'pt');
 
 const ptSchema = {
@@ -225,16 +224,12 @@ const comparisonRows = [
       <div class="pt-downloads-heading">
         <p class="pt-eyebrow">Downloads</p>
         <h2 id="pt-downloads-title">PT protocol and product documents.</h2>
-        <p>Download the illustrated sequence, instructions for use and part numbers.</p>
+        <p>Download the illustrated sequence and part-number guide.</p>
       </div>
       <div class="pt-download-list">
         <a href={`${base}downloads/${ptProtocol.fileName}?v=${ptProtocol.version}`} download={ptProtocol.fileName}>
           <strong>Download {ptProtocol.title}</strong>
           <span>PDF · {ptProtocol.pages} pages</span>
-        </a>
-        <a href={ptIfuHref}>
-          <strong>PT instructions for use</strong>
-          <span>PDF · New Zealand IFU</span>
         </a>
         <a href={ptPartNumbersHref}>
           <strong>PT part-number guide</strong>

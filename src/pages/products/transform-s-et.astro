@@ -15,7 +15,6 @@ const workflowHref = `${base}technique/workflow/`;
 const downloadsHref = `${base}resources/downloads/`;
 const etPartNumbersHref = `${base}downloads/EndoTech-NZ-Transform-S-ET-Part-Numbers.pdf`;
 const etProtocol = protocolDownloads.systems.et;
-const etIfuHref = `${base}downloads/EndoTech-NZ-Transform-S-ET-IFU.pdf`;
 const etProducts = nzCustomerSelectableCatalog.filter((item) => item.family === 'et');
 
 const etSchema = {
@@ -228,16 +227,12 @@ const comparisonRows = [
       <div class="et-downloads-heading">
         <p class="et-eyebrow">Downloads</p>
         <h2 id="et-downloads-title">ET protocol and product documents.</h2>
-        <p>Download the illustrated sequence, instructions for use and part numbers.</p>
+        <p>Download the illustrated sequence and part-number guide.</p>
       </div>
       <div class="et-download-list">
         <a href={`${base}downloads/${etProtocol.fileName}`} download={etProtocol.fileName}>
           <strong>Download {etProtocol.title}</strong>
           <span>PDF · {etProtocol.pages} pages</span>
-        </a>
-        <a href={etIfuHref}>
-          <strong>ET instructions for use</strong>
-          <span>PDF · New Zealand IFU</span>
         </a>
         <a href={etPartNumbersHref}>
           <strong>ET part-number guide</strong>
