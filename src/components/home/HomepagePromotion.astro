@@ -5,15 +5,15 @@ interface Props {
 
 const { base } = Astro.props;
 const readerHref = `${base}promotions/transform-s-catalogue/?intro=flip#catalogue-reader`;
-const pdfHref = `${base}downloads/EndoTech-NZ-TransformS-Complete-Catalogue-WEB.pdf`;
-const coverHref = `${base}promotions/transform-s-catalogue/page-01.webp`;
+const pdfHref = `${base}downloads/EndoTech-NZ-TransformS-Complete-Catalogue-WEB.pdf?v=20261223`;
+const coverHref = `${base}promotions/transform-s-catalogue/page-01.webp?v=20261223`;
 ---
 
 <section class="homepage-promotion" aria-labelledby="homepage-promotion-title">
   <div class="homepage-promotion-shell">
     <a class="homepage-brochure" href={readerHref} aria-label="Open the interactive Transform S New Zealand catalogue">
       <span class="homepage-brochure-pages" aria-hidden="true"></span>
-      <img src={coverHref} width="1488" height="2105" alt="Front cover of the EndoTech NZ Transform S catalogue" />
+      <img src={coverHref} width="2136" height="1512" alt="Front cover of the EndoTech NZ Transform S catalogue" />
       <span class="homepage-brochure-cue">
         <span>Open interactive catalogue</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
@@ -38,7 +38,7 @@ const coverHref = `${base}promotions/transform-s-catalogue/page-01.webp`;
       <ul class="homepage-promotion-features" aria-label="Catalogue features">
         <li>Page-turn reader</li>
       <li>Downloadable PDF</li>
-        <li>Six-page catalogue</li>
+        <li>Compatibility chart</li>
       </ul>
     </div>
   </div>

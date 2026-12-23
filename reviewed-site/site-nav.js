@@ -21,7 +21,7 @@ const sharedExploreItems=[
   {href:'/resources/molar-models/',label:'12 Molar Models'},
   {href:'/offers/',label:'Offers'},
   {href:'/resources/downloads/',label:'Evidence & downloads'},
-  {href:'/promotions/transform-s-catalogue/?intro=flip',label:'NZ promotional brochure'},
+  {href:'/promotions/transform-s-catalogue/?intro=flip',label:'NZ file catalogue'},
   {href:'/about/company/',label:'About EndoTech'},
   {href:'/connect/steve/',label:'Steve’s digital business card'},
 ];

@@ -10,7 +10,7 @@ const generatedEquipment=generatedHome.querySelector('[data-equipment-section]')
 const puttyAnnouncement=generatedHome.querySelector('[data-putty-announcement]')?.outerHTML;
 if(!puttyAnnouncement)throw Error('iRoot putty announcement was not generated');
 if(!generatedEquipment)throw Error('Equipment teaser was not generated');
-const equipmentGeneratedPages=new Set(['quote-request/index.html','resources/downloads/index.html','products/iroot-sp-disposable-tips/index.html','products/vortiflow-irrigation-needle/index.html']);
+const equipmentGeneratedPages=new Set(['promotions/transform-s-catalogue/index.html','quote-request/index.html','resources/downloads/index.html','products/iroot-sp-disposable-tips/index.html','products/vortiflow-irrigation-needle/index.html']);
 const generatedOverview=new JSDOM(fs.readFileSync(path.join(dist,'products/overview/index.html'),'utf8')).window.document;
 const generatedTipsTeaser=generatedOverview.querySelector('[data-iroot-tips-teaser]')?.outerHTML;
 const generatedSealerTeaser=generatedOverview.querySelector('[data-iroot-sealer-teaser]')?.outerHTML;
@@ -37,7 +37,7 @@ function publish(dir,rel=''){
    if(!fs.existsSync(to))throw Error('Generated MB2 viewer is missing');
    continue;
   }
-  let html=fs.readFileSync(from,'utf8');
+  let html=fs.readFileSync(from,'utf8').replaceAll('NZ promotional brochure','NZ file catalogue');
   // Keep every reviewed navigation group discoverable without rewriting page bodies.
   html=html.replace(/<nav\b[\s\S]*?<\/nav>/gi,nav=>{
    if(!nav.includes('href="/products/file-handi/"')){

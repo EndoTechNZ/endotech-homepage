@@ -2,39 +2,45 @@
 import ProductLayout from '../../layouts/ProductLayout.astro';
 
 const base = import.meta.env.BASE_URL;
-const pdfHref = `${base}downloads/EndoTech-NZ-TransformS-Complete-Catalogue-WEB.pdf`;
-const pageHref = (page: number) => `${base}promotions/transform-s-catalogue/page-${String(page).padStart(2, '0')}.webp`;
+const pdfHref = `${base}downloads/EndoTech-NZ-TransformS-Complete-Catalogue-WEB.pdf?v=20261223`;
+const pageHref = (page: number) => `${base}promotions/transform-s-catalogue/page-${String(page).padStart(2, '0')}.webp?v=20261223`;
 
 const pages = [
-  { number: 1, title: 'Transform S New Zealand catalogue cover' },
-  { number: 2, title: 'Transform S portfolio overview' },
-  { number: 3, title: 'Transform S MicroPath ordering matrix' },
-  { number: 4, title: 'Transform S ET ordering matrix' },
-  { number: 5, title: 'Transform S PT ordering matrix' },
-  { number: 6, title: 'Transform S RG ordering matrix' },
-].map((page) => ({ ...page, src: pageHref(page.number) }));
+  'EndoTech NZ file systems and quick reference',
+  'Contents and rotary colour key',
+  'MicroPath sizes and part numbers',
+  'Mini Magic',
+  'C+ hand files',
+  'File Handi',
+  'Transform S ET and Orifice Shaper',
+  'Transform S ET part numbers',
+  'Transform S PT and MicroPath',
+  'Transform S RG, Orifice Shaper and Glider',
+  'Gutta Percha Points',
+  'Compatibility chart',
+].map((title, index) => ({ number: index + 1, title, src: pageHref(index + 1) }));
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'DigitalDocument',
   name: 'EndoTech NZ Transform S Complete Catalogue',
-  description: 'Interactive six-page New Zealand Transform S product and ordering catalogue.',
+  description: 'EndoTech NZ file systems, sizes, part numbers and compatibility chart.',
   encodingFormat: 'application/pdf',
   url: new URL('/promotions/transform-s-catalogue/', 'https://endotechnz.com').toString(),
 };
 ---
 
 <ProductLayout
-  title="Transform S™ New Zealand Catalogue | Current Promotion"
+  title="File Systems Catalogue | EndoTech NZ"
   description="Browse the interactive EndoTech NZ Transform S catalogue and review the current $39.95 plus GST rotary-file promotion."
   image={pages[0].src}
   schema={schema}
   accent="slate"
 >
   <section class="catalogue-hero" aria-labelledby="catalogue-title">
-    <p class="catalogue-eyebrow">Current promotion · New Zealand ordering catalogue</p>
-    <h1 id="catalogue-title">The <span class="catalogue-brand-name">Transform S<span class="catalogue-trademark">™</span></span> portfolio.</h1>
-    <p class="catalogue-intro">Click the catalogue page to turn it, or use the arrows and thumbnails to browse.</p>
+    <p class="catalogue-eyebrow">EndoTech NZ · December 2026</p>
+    <h1 id="catalogue-title">File systems catalogue</h1>
+    <p class="catalogue-intro">Find file sizes and part numbers. See page 12 for the compatibility chart.</p>
     <div class="catalogue-offer" aria-label="Current promotional offer">
       <span>Any box of rotary files</span>
       <strong>$39.95 <small>+ GST</small></strong>
@@ -52,10 +58,10 @@ const schema = {
     <div class="catalogue-reader-bar">
       <div>
         <p>Interactive catalogue</p>
-        <span>Use the arrows, page thumbnails or your keyboard.</span>
+        <span>Tap a page to turn it. Open the PDF for links and zoom.</span>
       </div>
       <div class="catalogue-reader-actions">
-        <a href={pdfHref} target="_blank" rel="noreferrer">Open native PDF</a>
+        <a href={pdfHref} target="_blank" rel="noreferrer">Open PDF</a>
         <a class="catalogue-download" href={pdfHref} download>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"></path></svg>
           Download PDF
@@ -72,8 +78,8 @@ const schema = {
         <button class="catalogue-page-sheet" type="button" data-catalogue-sheet aria-label="Turn to catalogue page 2">
           <img
             src={pages[0].src}
-            width="1488"
-            height="2105"
+            width="2136"
+            height="1512"
             alt={pages[0].title}
             decoding="sync"
             fetchpriority="high"
@@ -83,7 +89,7 @@ const schema = {
         <div class="catalogue-arrival" data-catalogue-arrival hidden aria-hidden="true">
           {[...pages].reverse().map((page) => (
             <div class="catalogue-arrival-leaf" data-arrival-leaf={page.number}>
-              <img src={page.src} width="1488" height="2105" alt="" loading="eager" />
+              <img src={page.src} width="2136" height="1512" alt="" loading="eager" />
             </div>
           ))}
         </div>
@@ -95,7 +101,7 @@ const schema = {
     </div>
 
     <div class="catalogue-page-status" aria-live="polite">
-      <span data-catalogue-status>Page 1 of 6</span>
+      <span data-catalogue-status>Page 1 of {pages.length}</span>
       <small>Click the page, use the arrows, or choose a thumbnail.</small>
     </div>
 
@@ -107,7 +113,7 @@ const schema = {
           aria-label={`Open page ${page.number}: ${page.title}`}
           aria-current={page.number === 1 ? 'page' : undefined}
         >
-          <img src={page.src} width="1488" height="2105" alt="" loading={page.number === 1 ? 'eager' : 'lazy'} />
+          <img src={page.src} width="2136" height="1512" alt="" loading={page.number === 1 ? 'eager' : 'lazy'} />
           <span>{String(page.number).padStart(2, '0')}</span>
         </button>
       ))}
@@ -170,6 +176,8 @@ const schema = {
     async function introduceCatalogue() {
       if (!reader || !arrival || !sheet || !shouldIntroduce) return;
       reader.classList.add('catalogue-arrival-view');
+      const header = document.querySelector<HTMLElement>('.compact-product-header');
+      if (header) reader.style.scrollMarginTop = header.offsetHeight + 'px';
       reader.scrollIntoView({ behavior: 'instant', block: 'start' });
       if (reducedMotion.matches) return;
 
@@ -198,7 +206,7 @@ const schema = {
           { transform: 'rotateY(-38deg)', opacity: 1, offset: .32 },
           { transform: 'rotateY(-100deg)', opacity: 1, offset: .65 },
           { transform: 'rotateY(-168deg)', opacity: 0, offset: 1 },
-        ], { duration: 660, delay: 70 + pageIndex * 85, easing: 'ease-in-out', fill: 'both' }));
+        ], { duration: 660, delay: 70 + pageIndex * 42, easing: 'ease-in-out', fill: 'both' }));
       });
       await Promise.allSettled(introAnimations.map((animation) => animation.finished));
       finishIntroduction();
@@ -378,13 +386,13 @@ const schema = {
   .catalogue-arrival-view .catalogue-stage-shell { min-height: 0; }
   .catalogue-arrival-view .catalogue-page-sheet,
   .catalogue-arrival-view .catalogue-arrival {
-    width: min(100%, 670px, max(160px, calc((100svh - 330px) * 1488 / 2105)));
+    width: min(100%, 1120px, max(510px, calc((100svh - 242px) * 2136 / 1512)));
   }
 
   .catalogue-arrival {
     position: absolute;
-    width: min(100%, 670px);
-    aspect-ratio: 1488 / 2105;
+    width: min(100%, 1120px);
+    aspect-ratio: 2136 / 1512;
     z-index: 8;
     pointer-events: none;
     transform-style: preserve-3d;
@@ -506,7 +514,7 @@ const schema = {
 
   .catalogue-page-sheet {
     position: relative;
-    width: min(100%, 670px);
+    width: min(100%, 1120px);
     border: 0;
     padding: 0;
     background: transparent;
@@ -635,7 +643,7 @@ const schema = {
   .catalogue-thumbnails img {
     display: block;
     width: 100%;
-    height: 130px;
+    height: auto;
     object-fit: contain;
     background: #ffffff;
   }
@@ -743,7 +751,7 @@ const schema = {
       position: relative;
       display: block;
       min-height: 0;
-      padding: 24px 34px 76px;
+      padding: 14px 6px 76px;
       border-radius: 14px;
     }
 
@@ -770,12 +778,12 @@ const schema = {
     }
 
     .catalogue-thumbnails button {
-      flex: 0 0 104px;
+      flex: 0 0 132px;
       scroll-snap-align: start;
     }
 
     .catalogue-thumbnails img {
-      height: 126px;
+      height: auto;
     }
 
     .catalogue-page-status {
